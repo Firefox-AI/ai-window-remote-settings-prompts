@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "is_default": true,
+  "purpose": "memory-generation",
+  "service_type": "memories",
+  "parameters": {
+    "temperature": 0
+  },
+  "modules": [
+    {
+      "name": "system-instructions",
+      "version": "1.0"
+    }
+  ]
+}
