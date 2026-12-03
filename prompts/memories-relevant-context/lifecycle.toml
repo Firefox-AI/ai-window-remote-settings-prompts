@@ -1,0 +1,9 @@
+# This feature is deprecated: no current Firefox reads it. Only keep-alive
+# changes are allowed, and each one requires a [[maintenance]] entry below.
+
+deprecated_on = 2026-08-17
+reason = "Bug 2063620 moved relevant memories to the v2 memories-context feature"
+replaced_by = "memories-context"  # successor feature, or "" if removed outright
+last_firefox = 155                # last release that reads this feature (0 = never shipped)
+
+# One entry for each change made after deprecation.
