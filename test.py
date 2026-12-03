@@ -3,9 +3,99 @@ import json
 import subprocess
 from pathlib import Path
 import os
+import datetime
+import tomllib
 
 PROMPTS_DIR = Path(__file__).parent / "prompts"
 THIS_BRANCH = os.environ.get("THIS_BRANCH", "prod")
+LIFECYCLE_FILE = "lifecycle.toml"
+
+
+def _lifecycle_files():
+    yield from PROMPTS_DIR.glob(f"*/{LIFECYCLE_FILE}")
+    yield from (PROMPTS_DIR.parent / "prompts_v2" / "features").glob(f"*/{LIFECYCLE_FILE}")
+
+
+def test_lifecycle_files():
+    """Test that lifecycle.toml files have the required fields"""
+    for path in _lifecycle_files():
+        with open(path, "rb") as f:
+            data = tomllib.load(f)
+
+        assert isinstance(
+            data.get("deprecated_on"), datetime.date
+        ), f"{path}: deprecated_on must be a date (YYYY-MM-DD)"
+        assert data.get("reason"), f"{path}: reason must be set"
+        assert isinstance(
+            data.get("replaced_by"), str
+        ), f'{path}: replaced_by must be a string ("" if removed outright)'
+        if data["replaced_by"]:
+            assert (
+                data["replaced_by"] != path.parent.name
+            ), f"{path}: a feature cannot replace itself"
+        assert (
+            isinstance(data.get("last_firefox"), int) and data["last_firefox"] >= 0
+        ), f"{path}: last_firefox must be a release number (0 = never shipped)"
+
+        for entry in data.get("maintenance", []):
+            assert isinstance(
+                entry.get("date"), datetime.date
+            ), f"{path}: each [[maintenance]] entry needs a date"
+            assert entry.get("change"), f"{path}: each [[maintenance]] entry needs a change"
+
+
+def test_deprecated_feature_changes_are_logged():
+    """Test that changes to a deprecated feature append a [[maintenance]] entry to its lifecycle.toml"""
+    result = subprocess.run(
+        ["git", "diff", "--name-only", THIS_BRANCH],
+        cwd=PROMPTS_DIR.parent,
+        capture_output=True,
+        text=True,
+    )
+
+    if result.returncode != 0:
+        pytest.skip(f"Git diff failed: {result.stderr}")
+
+    changed_features = set()
+    for file_path in result.stdout.split():
+        # The feature folder a changed path belongs to, e.g. 'prompts/title-generation'
+        parts = Path(file_path).parts
+        if len(parts) >= 3 and parts[0] == "prompts":
+            feature_dir = Path(*parts[:2])
+        elif len(parts) >= 4 and parts[:2] == ("prompts_v2", "features"):
+            feature_dir = Path(*parts[:3])
+        else:
+            continue
+        if Path(file_path) != feature_dir / LIFECYCLE_FILE:
+            changed_features.add(feature_dir)
+
+    if not changed_features:
+        pytest.skip(f"No prompt changes compared to {THIS_BRANCH} branch")
+
+    for feature_dir in sorted(changed_features):
+        lifecycle_path = feature_dir / LIFECYCLE_FILE
+
+        result = subprocess.run(
+            ["git", "show", f"{THIS_BRANCH}:{lifecycle_path.as_posix()}"],
+            cwd=PROMPTS_DIR.parent,
+            capture_output=True,
+            text=True,
+        )
+        if result.returncode != 0:
+            continue
+        old_entries = tomllib.loads(result.stdout).get("maintenance", [])
+
+        current_path = PROMPTS_DIR.parent / lifecycle_path
+        if not current_path.exists():
+            continue
+        with open(current_path, "rb") as f:
+            new_entries = tomllib.load(f).get("maintenance", [])
+
+        assert len(new_entries) > len(old_entries), (
+            f"{feature_dir} is deprecated: only keep-alive changes are allowed, and each one needs a new "
+            f"[[maintenance]] entry (date and change) in {lifecycle_path}"
+        )
+
 
 def test_directory_structure():
     """Test that prompts directory has correct structure: feature/version/files"""
@@ -17,6 +107,8 @@ def test_directory_structure():
         ), f"{PROMPTS_DIR} contains non-directory file: {feature_dir}"
 
         for major_version_dir in feature_dir.iterdir():
+            if major_version_dir.name == LIFECYCLE_FILE:
+                continue
             assert (
                 major_version_dir.is_dir()
             ), f"{feature_dir} contains non-directory file: {major_version_dir}"

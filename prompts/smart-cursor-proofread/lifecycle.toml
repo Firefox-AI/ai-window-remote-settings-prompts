@@ -1,0 +1,9 @@
+# This feature is deprecated: no current Firefox reads it. Only keep-alive
+# changes are allowed, and each one requires a [[maintenance]] entry below.
+
+deprecated_on = 2026-11-18
+reason = "Smart cursor prompts moved to fluent"
+replaced_by = ""  # successor feature, or "" if removed outright
+last_firefox = 0  # last release that reads this feature (0 = never shipped)
+
+# One entry for each change made after deprecation.
