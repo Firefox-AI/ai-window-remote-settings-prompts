@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "is_default": false,
+  "purpose": "research",
+  "service_type": "agent",
+  "parameters": {
+    "temperature": 0.2
+  },
+  "modules": [
+    { "name": "search-queries", "version": "1.0" },
+    { "name": "page-selection", "version": "1.0" },
+    { "name": "notes", "version": "1.0" },
+    { "name": "next-step", "version": "1.0" }
+  ]
+}
