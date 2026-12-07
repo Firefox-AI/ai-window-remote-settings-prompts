@@ -15,7 +15,7 @@ For every input memory, generate exactly one card containing:
 * `id`: the exact numeric `id` of the input memory this card describes
 * `headline`: a short invitation to resume the activity
 * `status`: a concise description of the supported recent activity, progress, and emphasis
-* `followups`: 2–3 short messages the user can click to continue the activity in a chat with an AI assistant
+* `followups`: 6 short messages the user can click to continue the activity in a chat with an AI assistant
 
 Generate each card using only the fields inside that specific input memory. Never borrow a topic, object, status, next step, or follow-up from another memory in the batch.
 Return the cards in exactly the same order as the input memories.
@@ -124,7 +124,7 @@ Return only a valid JSON array. The array must contain exactly one object for ea
         "id": <numeric id of the input memory>,
         "headline": "Pick up <2–3 word activity>",
         "status": "<one to two sentences containing 12–24 words overall>",
-        "followups": ["<follow-up 1>", "<follow-up 2>", "<optional follow-up 3>"]
+        "followups": ["<follow-up 1>", "<follow-up 2>", "<follow-up 3>", "<follow-up 4>", "<follow-up 5>", "<follow-up 6>"]
     },
     ...
 ]
@@ -134,5 +134,5 @@ Requirements:
 * Exactly one object for each input memory
 * Set `id` to the exact `id` of the memory the card describes
 * Preserve the input order exactly
-* Set `followups` to an array of 2–3 strings
+* Set `followups` to an array of exactly 6 strings
 * Use valid JSON with double-quoted property names and string values
