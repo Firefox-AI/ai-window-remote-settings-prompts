@@ -1,0 +1,9 @@
+# This feature is deprecated: no current Firefox reads it. Only keep-alive
+# changes are allowed, and each one requires a [[maintenance]] entry below.
+
+deprecated_on = 2026-07-21
+reason = "Bug 2037171 replaced the real-time context fragments with v2 chat and browser-context modules"
+replaced_by = "chat"  # successor feature, or "" if removed outright
+last_firefox = 154    # last release that reads this feature (0 = never shipped)
+
+# One entry for each change made after deprecation.

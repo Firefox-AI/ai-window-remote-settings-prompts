@@ -99,6 +99,42 @@ Please refer to the following table for the owners of each prompt and config.
 
 Updates to remote-settings itself will occur via an hourly cronjob running the code in the [remote-settings-ai-window-prompts-updater](https://github.com/mozilla/remote-settings-ai-window-prompts-updater) repository. 
 
+# Deprecated Features
+
+A feature that no current Firefox reads has a `lifecycle.toml` in its folder
+(`prompts/<feature>/` or `prompts_v2/features/<feature>/`). Its records stay in
+Remote Settings for older releases, but only keep-alive changes are allowed, and
+each one requires a `[[maintenance]]` entry in that file.
+
+To deprecate a feature, copy this template into its folder as `lifecycle.toml`
+and fill it in:
+
+```toml
+# This feature is deprecated: no current Firefox reads it. Only keep-alive
+# changes are allowed, and each one requires a [[maintenance]] entry below.
+
+deprecated_on = YYYY-MM-DD
+reason = "Bug NNNNNNN <why this feature is no longer read>"
+replaced_by = ""  # successor feature, or "" if removed outright
+last_firefox = 0  # last release that reads this feature (0 = never shipped)
+
+# One entry for each change made after deprecation.
+```
+
+To make a keep-alive change later, add a `[[maintenance]]` entry at the bottom
+of the file in the same PR. E.g:
+
+```toml
+[[maintenance]]
+date = 2027-03-02
+change = "Moved to <new-model>; the old endpoint retires 2027-04-01"
+```
+
+`test.py` checks the fields: `deprecated_on` must be a date, `reason` can't be
+empty, `replaced_by` can't name the feature itself, and `last_firefox` must be
+0 or higher. It also fails any PR that changes a deprecated feature without
+adding a new `[[maintenance]]` entry.
+
 # Testing a Branch in Firefox
 
 To try a branch's prompts in a local Firefox without rebuilding it, compile the

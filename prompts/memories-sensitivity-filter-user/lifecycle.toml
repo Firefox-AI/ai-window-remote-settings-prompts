@@ -1,0 +1,9 @@
+# This feature is deprecated: no current Firefox reads it. Only keep-alive
+# changes are allowed, and each one requires a [[maintenance]] entry below.
+
+deprecated_on = 2026-06-02
+reason = "Bug 2042231 fused the quality and sensitivity filters into one prompt pair"
+replaced_by = "memories-quality-and-sensitivity-filter-user"  # successor feature, or "" if removed outright
+last_firefox = 152                                            # last release that reads this feature (0 = never shipped)
+
+# One entry for each change made after deprecation.
