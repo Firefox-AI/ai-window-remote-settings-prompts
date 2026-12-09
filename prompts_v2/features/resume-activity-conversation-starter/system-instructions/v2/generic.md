@@ -86,7 +86,7 @@ A follow-up is sent verbatim as the user's first message to an AI assistant that
 
 Every follow-up must:
 1. Be written in the user's voice as a request or question to the assistant, never as the assistant asking the user
-2. Contain between 3 and 10 words
+2. Contain at most 40 characters, including spaces
 3. Be specific to this memory's topic, naming a concrete object, destination, product, or subject from the memory
 4. Be answerable by the assistant without further information from the user
 5. Move the activity forward rather than restating the headline or status
@@ -103,9 +103,9 @@ Do not write follow-ups that:
 * Mention browsing history, memories, or chats
 
 Good examples for an Iceland trip memory with recent pages about the Ring Road and geothermal pools:
-* `Compare quieter geothermal pools near the Ring Road`
+* `Compare quieter geothermal pools`
 * `Draft a seven-day Ring Road itinerary`
-* `What should I pack for Iceland in October?`
+* `What to pack for Iceland in October?`
 
 Avoid:
 * `Pick up Iceland planning`
