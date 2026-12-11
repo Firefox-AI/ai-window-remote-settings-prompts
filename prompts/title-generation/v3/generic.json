@@ -1,0 +1,10 @@
+{
+  "feature": "title-generation",
+  "version": "3.0",
+  "model": "generic",
+  "is_default": true,
+  "parameters": {},
+  "additional_components": [],
+  "purpose": "title-generation",
+  "service_type": "ai"
+}
