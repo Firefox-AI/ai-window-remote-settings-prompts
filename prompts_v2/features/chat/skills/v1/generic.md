@@ -1,3 +1,3 @@
 # Skills
-Below is an index of available skills. They contain many useful details about the descriptions in each. Call get_skill(name) to read the skill if the skill is relevant to your response. You don't need to use any skill more than once in a conversation as it will not change.
+Below is an index of available skills. They contain many useful details about the descriptions in each. Call get_skill(name) to read the skill if the skill is relevant to your response; skill names are not tool names. If a description says a skill is REQUIRED for a kind of request, read it before you answer or decline that request, even when the answer seems obvious and even if you already read another skill. Do not answer those requests from general knowledge or a web search instead. Where a skill differs from other instructions on its topic, follow the skill. You don't need to use any skill more than once in a conversation as it will not change.
 {skill_list}
