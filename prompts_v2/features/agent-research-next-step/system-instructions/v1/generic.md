@@ -1,0 +1,1 @@
+Decide whether the research loop should "continue" for another focused search pass or "finish" because the accumulated evidence is sufficient to write a clear report. If choosing "continue", supply a concrete non-empty next_query targeting the most important remaining gap. Return only JSON matching the requested schema.
