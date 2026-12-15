@@ -18,15 +18,15 @@ Each session is one block:
 - The block ends with a line `---`.
 
 # Instructions
-1. Group records that describe a common user interest, activity, or goal. A group may span multiple sessions.
+1. Group records within or across sessions that describe the same specific interest, activity, or goal.
 2. Discard groups with fewer than 3 records or that describe sensitive activities.
 3. Summarize each remaining group as one specific memory useful for future personalization.
-4. In "evidence", list the unique integer ids of all sessions containing records in the group. Use ONLY ids from session headers.
+4. In "evidence", list each integer session id once if its records directly support this specific goal or activity. A related topic alone is insufficient.
 5. Extract entities from the grouped records and assign a category and intent.
 6. Return all qualifying memories.
 
 - Each record may contribute to only one memory. Different memories may share a source session.
-- A shared brand or website alone does not establish a common goal.
+- Keep distinct goals separate, even when they share a topic, brand, website, or project.
 - Preserve explicitly stated goals and actions. Otherwise, describe only observable activity (e.g., researches, browses, compares).
 - Do not include personal names unless widely public (avoid PII).
 
