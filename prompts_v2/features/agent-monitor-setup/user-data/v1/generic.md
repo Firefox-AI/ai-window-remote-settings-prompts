@@ -9,11 +9,6 @@
 {memories}
 </memories>
 {/memories}
-{#chatHistory}Recent chat between the user and the assistant, oldest first:
-<recent_chat>
-{chatHistory}
-</recent_chat>
-{/chatHistory}
 {#previousDrafts}Earlier drafts you wrote for this form, oldest first. The user asked for another take:
 <earlier_drafts>
 {previousDrafts}
@@ -24,4 +19,11 @@
 {pageText}
 </page_text>
 {/pageText}
-Language for the title and the condition: the language of the user's own messages in the recent chat. If there are no such messages, it is {language}. The language of the pages does not decide it.
+{#language}Write both the title and the condition in {language}{#chatHistory} only if the chat below has no User lines{/chatHistory}. The page language does not decide it.{/language}
+{#chatHistory}Recent chat between the user and the assistant, oldest first:
+<recent_chat>
+{chatHistory}
+</recent_chat>
+
+If there are User lines in this chat, write both the title and condition in the language of those lines. Ignore quoted phrases and Assistant replies when choosing the language. Check the wording of the title as well as the condition.
+{/chatHistory}
