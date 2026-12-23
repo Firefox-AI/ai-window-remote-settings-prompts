@@ -1,5 +1,5 @@
 {
-  "version": "14.0",
+  "version": "14.1",
   "model_choice_id": "1",
   "owner_name": "Google",
   "is_default": false,
@@ -21,9 +21,9 @@
     { "name": "model-details", "version": "1.0" },
     { "name": "style", "version": "2.0" },
     { "name": "skills", "version": "1.0" },
-    { "name": "trust-and-safety", "version": "2.0" },
-    { "name": "response-rules", "version": "2.1" },
-    { "name": "pages", "version": "1.8" },
+    { "name": "trust-and-safety", "version": "2.1" },
+    { "name": "response-rules", "version": "2.2" },
+    { "name": "pages", "version": "1.9" },
     { "name": "browser-context", "version": "1.2" }
   ]
 }
