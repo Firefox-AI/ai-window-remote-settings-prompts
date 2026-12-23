@@ -6,14 +6,13 @@
   "purpose": "chat",
   "service_type": "ai",
   "parameters": {
-    "temperature": 1.0,
-    "top_p": 0.0001
+    "temperature": 1.0
   },
   "model_details": {
-    "model": "mistral-small-2603",
+    "model": "mistral-5-0-flash",
     "ownerName": "Mistral",
     "labelId": "personal",
-    "shortName": "Mistral Small 4",
+    "shortName": "Mistral 5 Flash",
     "brandName": "Mistral"
   },
   "modules": [
