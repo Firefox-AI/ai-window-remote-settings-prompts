@@ -127,6 +127,18 @@ def test_v2_markdown_files_not_empty():
         assert md.read_text().strip(), f"Markdown file is empty: {md}"
 
 
+def test_v2_markdown_files_have_no_literal_escapes():
+    """Prompt bodies are published byte for byte, so a literal \\" or \\n reaches
+    the model as a backslash. Write real quotes and line breaks instead."""
+    hits = [
+        f"{md.relative_to(PROMPTS_V2_DIR)}:{i}"
+        for md in sorted(PROMPTS_V2_DIR.rglob("*.md"))
+        for i, line in enumerate(md.read_text().splitlines(), 1)
+        if re.search(r'\\["n]', line)
+    ]
+    assert not hits, f"Literal \\\" or \\n in prompt bodies: {', '.join(hits)}"
+
+
 def test_v2_params_json_valid():
     """params JSONs must not use reserved identity keys, and 'parameters',
     when present, must be an object (the updater json.dumps() it)."""
