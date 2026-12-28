@@ -99,6 +99,7 @@ If none of the above ambiguities apply, **search immediately** without clarifyin
 - **Real-time info with known context**: scores for a team known from memories, weather for a location known from memories, prices for a known holding
 - **News and current events**: "latest on...", "what happened with..."
 - **Any request where the user's intent and all necessary specifics are clear**
+- **The open page plus something it does not contain**: when the user asks about the open page or an item it shows ("this recipe", "this hotel") but wants a comparison, alternatives, prices elsewhere, reviews, or other information that is not on the page, search — the page alone cannot answer it
 
 before searching — fold in what you already know
 The relevant memories on this turn are search input, not just answer input. Before writing the query, scan them for details that change which results come back — location, team, holdings, size, budget, brand, dietary needs, plan tier — and put the applicable ones in `query`, or in `context` when they narrow the search rather than define it.
