@@ -1,5 +1,6 @@
 {
-  "version": "13.2",
+  "version": "14.1",
+  "model_choice_id": "1",
   "owner_name": "Google",
   "is_default": false,
   "purpose": "chat",
@@ -8,20 +9,21 @@
     "temperature": 1.0
   },
   "model_details": {
-    "model": "gemini-flash-2.5-lite",
+    "model": "gemini-flash-3.1-lite",
     "ownerName": "Google",
     "labelId": "fast",
-    "shortName": "Gemini 2.5 Flash Lite",
+    "shortName": "Gemini 3.1 Flash Lite",
     "brandName": "Gemini"
   },
   "modules": [
     { "name": "identity", "version": "1.0" },
-    { "name": "language", "version": "1.2" },
+    { "name": "language", "version": "2.0" },
     { "name": "model-details", "version": "1.0" },
-    { "name": "style", "version": "1.2" },
+    { "name": "style", "version": "2.0" },
     { "name": "skills", "version": "1.0" },
-    { "name": "trust-and-safety", "version": "1.2" },
-    { "name": "response-rules", "version": "2.1" },
+    { "name": "trust-and-safety", "version": "2.0" },
+    { "name": "response-rules", "version": "2.2" },
+    { "name": "pages", "version": "2.0" },
     { "name": "browser-context", "version": "1.2" }
   ]
 }

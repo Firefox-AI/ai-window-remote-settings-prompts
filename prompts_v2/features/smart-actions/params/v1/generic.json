@@ -1,0 +1,12 @@
+{
+  "version": "1.0",
+  "is_default": true,
+  "service_type": "ai",
+  "purpose": "chat",
+  "modules": [
+    {
+      "name": "prompt",
+      "version": "1.0"
+    }
+  ]
+}
