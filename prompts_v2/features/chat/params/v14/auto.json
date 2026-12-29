@@ -1,5 +1,5 @@
 {
-  "version": "14.1",
+  "version": "14.2",
   "model_choice_id": "4",
   "inference_model": "qwen38-flash-next",
   "owner_name": "AutoModel",
@@ -22,9 +22,9 @@
     { "name": "model-details", "version": "1.0" },
     { "name": "style", "version": "2.0" },
     { "name": "skills", "version": "1.0" },
-    { "name": "trust-and-safety", "version": "2.0" },
-    { "name": "response-rules", "version": "2.2" },
-    { "name": "pages", "version": "2.0" },
+    { "name": "trust-and-safety", "version": "2.1" },
+    { "name": "response-rules", "version": "2.3" },
+    { "name": "pages", "version": "2.1" },
     { "name": "browser-context", "version": "1.2" }
   ]
 }
