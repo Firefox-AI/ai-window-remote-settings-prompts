@@ -1,5 +1,5 @@
 {
-  "version": "13.5",
+  "version": "13.6",
   "model_choice_id": "4",
   "inference_model": "qwen38-flash-next",
   "owner_name": "AutoModel",
@@ -20,7 +20,7 @@
     { "name": "identity", "version": "1.0" },
     { "name": "language", "version": "1.2" },
     { "name": "model-details", "version": "1.0" },
-    { "name": "style", "version": "2.0" },
+    { "name": "style", "version": "2.1" },
     { "name": "skills", "version": "1.0" },
     { "name": "trust-and-safety", "version": "2.0" },
     { "name": "response-rules", "version": "2.2" },
