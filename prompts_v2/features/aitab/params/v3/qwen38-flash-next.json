@@ -1,5 +1,5 @@
 {
-  "version": "3.0",
+  "version": "3.1",
   "is_default": true,
   "purpose": "aitab",
   "service_type": "ai",
@@ -13,6 +13,7 @@
   "modules": [
     { "name": "system-instructions", "version": "3.0" },
     { "name": "user-data", "version": "2.0" },
-    { "name": "system-instructions-digest", "version": "1.0" }
+    { "name": "system-instructions-digest", "version": "1.0" },
+    { "name": "manual-edit", "version": "1.0" }
   ]
 }
