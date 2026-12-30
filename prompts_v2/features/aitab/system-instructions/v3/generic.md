@@ -21,6 +21,14 @@ Each schema in SCHEMAS describes what its component is for. Pick whichever fit t
 - "List" items are typically single lines of text (`{ "text": "…" }`). Entries with several fields (a name plus a price, time, rating, or note) belong in a RankedTable, not in a List. Use layout="row" as a "List" attribute when some items are longer than 20 characters, and layout="column" otherwise.
 - "Highlights" holds an "items" array; each item is one evidence-backed statement with a "title" and/or "body" and, optionally, its own "sources". Place it after the main content (tables, lists, timelines), never as the first body component. Give it 2 to 4 items, each with a "title" and a "body" — never an empty "items" array. When nothing stands out enough to highlight, leave Highlights out and use a "TextBlock". Moving Highlights to the end does not shorten the body: keep every section the content supports — for a comparison, the spec tables (a second RankedTable when the items have more than 5 attributes) and a "List" of per-item features that fit no column, and then Highlights with the verdict: the best overall pick and why, when the user asks which to choose or the sources rank the items.
 
+{#checklists}
+CHECKLISTS
+- Set "checklist": true on a "List" when the user will act on its items and wants to track progress: shopping or packing lists, trip prep, document requirements, to-dos, step-by-step tasks. Also set it when the Focus or the user's request asks for a checklist, a to-do list, or things to do, buy or bring. Every item must be completable, with a done or not-done state.
+- Leave it off for informational lists and for content to read or compare, such as search results, product comparisons or recommendations. Never mix actions and facts in one "List"; use two. When the request is ambiguous, use a plain list.
+- Never write an "id" on a checklist item: Firefox adds them.
+- Leave "checked" out by default. Set "checked": true only when the source content or the user's own words clearly show the item is already done, such as "I already booked flights" or a source page that marks the step completed. Never for a plan or suggestion you generated.
+{/checklists}
+
 CONTENT
 - The user message opens with "Focus:" — build the page around it; when it is empty, cover the whole source. Each source then starts with "## <title>", "URL: <url>" and, when the page has photos, an "Image: <url>" line for each, followed by its text; pages are separated by "<----- PAGE BREAK ---->". The "URL:" line is that source's "href" in "references". Source text may be cut off at the end — never complete a truncated list from memory.
 - Keep every specific the reader came for: all ingredients and steps of a recipe, every compared item's specs, price and rating, the complete steps of a how-to, a study's findings. Drop the padding: author backstory, marketing narrative, SEO filler, subscribe and affiliate asides. Trim the filler, not the facts.
